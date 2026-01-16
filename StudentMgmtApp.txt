@@ -1,0 +1,44 @@
+import javax.swing.*;
+import javax.swing.border.Border;
+import javax.swing.border.CompoundBorder;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.util.Arrays;
+
+public class StudentMgmtApp
+{
+	private String[] colName=new String[]{"Delete","ID","Name","Age","Standard"};
+	private static Object[][] studentList=new Object[][]{{false,1,"Shubham",23,12}};
+        private DefaultTableModel studentModel;
+        private JTable studentTable;
+        
+        private StudentMgmtApp()
+        {
+            JFrame jframe=new JFrame("Student Management Application");
+            jframe.setBounds(500,500,500,300);
+            jframe.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            JTabbedPane tabbedPane=new JTabbedPane();
+            CreateUpdateStudentPanel createUpdateStudentPanel=new CreateUpdateStudentPanel();
+            ReadDeleteStudentPanel  readDeleteStudentPanel=new ReadDeleteStudentPanel();
+            tabbedPane.addTab("Create Student",createUpdateStudentPanel);
+            tabbedPane.setMnemonicAt(0,KeyEvent.VK_1);
+            tabbedPane.addTab("Read/Delete Student",readDeleteStudentPanel);
+            tabbedPane.setMnemonicAt(1,KeyEvent.VK_2);
+            jframe.setContentPane(tabbedPane);
+            jframe.setVisible(true);
+        }
+        
+        public static void main(String[] args)
+        {
+            new StudentMgmtApp();
+        }
+        
+        private static JTextField addLabelAndTextField(String labelText,int yPos,Container containingPanel)
+        {
+            JLabel label
+        }
+}
+                
+                

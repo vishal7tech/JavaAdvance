@@ -1,0 +1,68 @@
+JavaBeans.java
+
+package bean;
+public class JavaBeans
+{
+	private String Fn=null;
+	private String Ln=null;
+	private int Age=0;
+	
+	public JavaBeans()
+	{}
+
+	public String getFirstName()
+	{
+		return Fn;
+	}
+
+	public String getLast Name()
+	{
+		return Ln;
+	}
+
+	public int getAge()
+	{
+		return Age;
+	}
+
+	public void setFirstName(String Fn)
+	{
+		this.Fn=Fn;
+	}
+	public void setLastName(String Ln)
+	{
+		this.Ln=Ln;
+	}
+	public void setAge(int Age)
+	{
+		this.Age=Age;
+	}
+}
+
+
+
+JavaBeans.jsp
+
+<html>
+<head>
+    <title>get and set properties Example</title>
+</head>
+<body>
+    <jsp:useBean id="students" class="bean.JavaBeans">
+        <jsp:setProperty name="students" property="firstName" value="Ram"/>
+        <jsp:setProperty name="students" property="lastName" value="sharma"/>
+        <jsp:setProperty name="students" property="age" value="21"/>
+    </jsp:useBean>
+    <p>Student First Name:
+        <jsp:getProperty name="students" property="firstName"/>
+    </p>
+    <p>Student Last Name:
+        <jsp:getProperty name="students" property="lastName"/>
+    </p>
+    <p>Student Age:
+        <jsp:getProperty name="students" property="age"/>
+    </p>
+</body>
+</html>
+    
+	

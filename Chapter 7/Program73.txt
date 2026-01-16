@@ -1,0 +1,51 @@
+books.jsp
+
+
+<%@page import="java.io.*"%>
+<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@taglib uri="http://java.sun.com/jsp/jstl/xml" prefix="x" %>
+
+<html>
+    <head>
+        <title>JSTl x:parse Tags</title>
+    </head>
+    <body>
+        <<h3>Book Info!</h3>
+        <c:import var="bookInfo" url="books.xml"/>
+        <x:parse xml="${bookInfo}" var="output"/>
+        <b>The Title of the First book is</b>
+        <x:out select="$output/books/book[1]/name"/>
+        <br>
+        <b>The Price of Second book is</b>
+        <x:out select="$output/books/book[2]/price"/>
+        <br>
+        <br>
+        <b>The Author of Third book is</b>
+        <x:out select="$output/books/book[3]/author"/>
+    </body>
+</html>
+
+
+
+
+ books.xml
+
+
+
+<books>
+    <book>
+        <name>Harry Potter</name>
+        <author>J.K.Rowling</author>
+        <price>2999</price>
+    </book>
+    <book>
+        <name>2 States</name>
+        <author>Chetan Bhagat</author>
+        <price>999</price>
+    </book>
+    <book>
+        <name>Natsamrat</name>
+        <author>V.V.Shirwadkar</author>
+        <price>499</price>
+    </book>
+</books>	

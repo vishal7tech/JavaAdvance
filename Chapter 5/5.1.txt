@@ -1,0 +1,43 @@
+Username:-Vishal@74
+Password:-Vishal@123
+
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class Hellojava extends HttpServlet
+{
+	public String msg;
+	public void init() throws ServletException
+	{
+		msg="Hello World";
+	}
+
+	public void doGet(HttpServletRequest request,HttpServletResponse response)
+	throws ServletException,IOException
+	{
+		response.setContentType("text/html;");
+		PrintWriter out=response.getWriter();
+		out.println("<h1>"+msg+"</h1>");
+	}
+
+	public void destroy()
+	{}
+}
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app id="WebApp_ID">
+<servlet>
+<servlet-name>Hellojava</servlet-name>
+<servlet-class>Hellojava</servlet-class></servlet>
+
+<servlet-mapping>
+<servlet-name>Hellojava</servlet-name>
+<url-pattern>/Hellojava</url-pattern>
+</servlet-mapping>
+</web-app>

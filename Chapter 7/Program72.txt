@@ -1,0 +1,49 @@
+CustomTag.java
+
+package SCI;
+import javax.servlet.jsp.JspWriter;
+import javax.servlet.jsp.JspException;
+import javax.servlet.jsp.tagext.SimpleTagSupport;
+import java.io.IOException;
+
+public class CustomTag extends SimpleTagSupport
+{
+    @Override
+    public void do Tag()throws JspException,IOException
+    {
+        JspWriter out=getJspContext().getOut();
+        {
+            out.println("<h1>Hello Custom Tag</h1>");
+        }
+    }
+ }
+
+
+
+CustomTag.tld
+
+<taglib>
+    <tlib-version>1.0</tlib-version>
+    <short-name>custom</short-name>
+    <uri>/WEB-INF/tlds/Custom</uri>
+    <tag>
+        <name>Custom Tag</name>
+        <tag-class>SCI.CustomTag</tag-class>
+        <body-content>empty>/body-content>
+    </tag>
+</taglib>
+
+
+CustomTag.jsp
+
+
+<%@taglib prefix="ex" uri="WEB-INF/tlds/Custom.tld" %>
+
+<html>
+    <head>
+        <title>JSP Page</title>
+    </head>
+    <body>
+    <ex:CustomTag/>
+    </body>
+</html>
